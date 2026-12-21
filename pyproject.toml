@@ -1,6 +1,6 @@
 [project]
 name = "migate"
-version = "1.1.11"
+version = "1.2.0"
 description = "migate is a simplified Xiaomi authentication gateway for Python projects"
 authors = [{name = "offici5l"}]
 readme = "README.md"
@@ -21,6 +21,7 @@ dependencies = [
     "requests",
     "rich",
     "qrcode",
+    "pyaes",
 ]
 
 [project.urls]

@@ -89,3 +89,8 @@
 ### Version 1.1.11:
 
 - improvements (unified console color scheme)
+
+### Version 1.2.0:
+
+- Add secure module: send() for signed and encrypted API requests
+- Add pyaes dependency

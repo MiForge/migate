@@ -124,3 +124,41 @@ uLocale = migate.get_uLocale()
 area = migate.get_areaConfig("SG")
 # {"code": "SG", "name": "Singapore", "dial": "+65"}
 ```
+
+---
+
+## Secure requests
+
+Some Xiaomi endpoints (unlockApi for example) only accept signed, AES-encrypted requests built from `ssecurity`. `send` builds, signs and decrypts them.
+
+```python
+from migate.secure import send
+
+KEY = b"..."                     # HMAC signing key of the client you are emulating
+IV = b"0102030405060708"
+UA = "XiaomiPCSuite"
+
+res = send(
+    "/api/v2/nonce",
+    {"r": "abcdefghijklmnop", "sid": "miui_unlocktool_client"},
+    domain,
+    service["servicedata"]["ssecurity"],
+    service["cookies"],
+    KEY, UA, IV,
+)
+# {"code": 0, "nonce": "..."}
+```
+
+| Argument | Description |
+|---|---|
+| `path` | Endpoint path, also part of the signature |
+| `params` | Request parameters. `data` may be a dict, it is JSON and base64 encoded for you |
+| `domain` | Base URL of the data center |
+| `ssecurity` | `service["servicedata"]["ssecurity"]` |
+| `serviceToken` | `service["cookies"]` |
+| `key` | Signing key (bytes) |
+| `user_agent` | User-Agent sent with the request |
+| `iv` | AES-CBC IV (bytes) |
+| `encrypt` | `True` (default): params and sign are AES encrypted and the response is decrypted. `False`: plain `sign` only, raw response |
+
+`send` returns the server response as a dict. On failure it returns `{"error": ...}` instead of `None`.
